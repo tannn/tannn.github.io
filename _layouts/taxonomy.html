@@ -1,0 +1,24 @@
+---
+layout: coast
+---
+{% if page.taxonomy == 'tag' %}
+  {% assign groups = site.tags %}
+{% else %}
+  {% assign groups = site.categories %}
+{% endif %}
+<div class="wrap inner archive">
+  <a class="text-link back" href="{{ '/writing/' | relative_url }}">{% include coast-icon.html name="arrow" %} All writing</a>
+  <h1>{{ page.title }}<span class="dot">.</span></h1>
+  <div class="topics">
+    {% for group in groups %}
+      <a href="#{{ group[0] | slugify }}">{{ group[0] | escape }} ({{ group[1].size }})</a>
+    {% endfor %}
+  </div>
+  {% for group in groups %}
+    <section class="group" id="{{ group[0] | slugify }}">
+      <h2>{{ group[0] | escape }}</h2>
+      {% for post in group[1] %}{% include writing-row.html post=post %}{% endfor %}
+      <a class="text-link" href="#top">Back to top ↑</a>
+    </section>
+  {% endfor %}
+</div>

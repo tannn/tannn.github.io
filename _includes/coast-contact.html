@@ -1,0 +1,9 @@
+{% assign email = site.author.links | where: 'label', 'Email' | first %}
+<div class="contacts">
+  <a class="pill" href="{{ email.url }}" data-contact>{% include coast-icon.html name="Email" %}Get in touch</a>
+  {% for link in site.author.links %}
+    {% if link.url and link.label != "Email" %}
+      <a class="social" href="{{ link.url }}" aria-label="{{ link.label }}" title="{{ link.label }}">{% include coast-icon.html name=link.label %}</a>
+    {% endif %}
+  {% endfor %}
+</div>

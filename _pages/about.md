@@ -1,6 +1,7 @@
 ---
 permalink: /about/
 title: About
+layout: about
 ---
 
 ## Hey there.

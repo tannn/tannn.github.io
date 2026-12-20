@@ -1,0 +1,16 @@
+---
+layout: coast
+---
+<article class="wrap inner about">
+  <div>
+    <h1>About me<span class="dot">.</span></h1>
+    <div class="prose">{{ content }}</div>
+    {% include coast-contact.html %}
+  </div>
+  <img class="portrait" src="{{ site.author.avatar | relative_url }}" width="2630" height="2697" alt="{{ site.name }} overlooking the coast">
+</article>
+<section class="wrap projects">
+  <h2>Recent projects</h2>
+  <a href="https://github.com/tannn/freethinker" class="writing-row"><b>FreeThinker</b><span>AI prompts for what’s on your screen.</span>{% include coast-icon.html name="diagonal" %}</a>
+  <a href="https://github.com/tannn/freethoughts" class="writing-row"><b>FreeThoughts</b><span>A Mac app for reading PDFs critically.</span>{% include coast-icon.html name="diagonal" %}</a>
+</section>

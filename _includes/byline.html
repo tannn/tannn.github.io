@@ -1,0 +1,3 @@
+{%- assign words = include.post.content | strip_html | number_of_words -%}
+{%- assign minutes = words | times: 1.0 | divided_by: site.words_per_minute | ceil | at_least: 1 -%}
+<span class="byline"><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%b %-d, %Y" }}</time><span class="bullet">·</span>{{ minutes }} min read</span>
