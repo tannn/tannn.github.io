@@ -1,3 +1,22 @@
+# Tanner Marino
+
+This is the Jekyll source for [tannermarino.com](https://tannermarino.com). The existing GitHub Pages workflow builds and deploys pushes to `master`.
+
+## Run locally
+
+With Ruby 3.3 and Bundler installed, run `bundle install` and then `bundle exec jekyll serve`. Open [localhost:4000](http://localhost:4000/). Use `bundle exec jekyll build` to generate the static site in `_site/`.
+
+## Update the site
+
+- Add Markdown in `_posts/` using the existing date and slug convention. The homepage features the three newest posts. The Writing page indexes all posts by title, date, category, and tag.
+- Set `header.teaser` in a post’s front matter to a 16∶9 image path for its cover. The homepage uses the default site image for posts without a cover.
+- Edit the introduction in `_layouts/home.html`, the biography in `_pages/about.md`, and navigation in `_data/navigation.yml`. Contact links come from `_config.yml`.
+- The shared layout lives in `_layouts/coast.html`. Styles, interactions, and artwork live in `assets/css/coast.css`, `assets/js/coast.js`, and `assets/images/coast/`. Fonts and licenses are in `assets/fonts/`.
+
+The original Minimal Mistakes documentation and credits follow. The current site uses local templates and retains the theme’s metadata and analytics includes.
+
+---
+
 # [Minimal Mistakes Jekyll theme](https://mmistakes.github.io/minimal-mistakes/)
 
 [![LICENSE](https://img.shields.io/badge/license-MIT-lightgrey.svg)](https://raw.githubusercontent.com/mmistakes/minimal-mistakes/master/LICENSE)

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="{{ site.locale | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    {% include seo.html %}
+    <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }} Feed">
+    <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml" sizes="any">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/fraunces.woff2' | relative_url }}">
+    <script>
+      // Restore a manual choice before the stylesheet paints the system theme.
+      try {
+        const theme = localStorage.getItem('coast-theme');
+        if (theme === 'day' || theme === 'night') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="{{ '/assets/css/coast.css' | relative_url }}">
+    <script src="{{ '/assets/js/coast.js' | relative_url }}" defer></script>
+  </head>
+  <body id="top"{% if page.url == '/' %} class="front"{% endif %}>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="mast wrap">
+      <a href="{{ '/' | relative_url }}" class="mark" aria-label="{{ site.title }} home">TM<span>.</span></a>
+      <nav aria-label="Main">
+        {% assign section = page.url %}
+        {% if page.collection == 'posts' or page.taxonomy or paginator.page > 1 %}{% assign section = '/writing/' %}{% endif %}
+        {% for item in site.data.navigation.main %}
+          <a href="{{ item.url | relative_url }}"{% if section == item.url %} aria-current="{% if section == page.url %}page{% else %}true{% endif %}"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+      <button class="theme" hidden aria-label="Night mode" aria-pressed="false">
+        {% include coast-icon.html name="moon" %}{% include coast-icon.html name="sun" %}
+      </button>
+    </header>
+
+    <main id="main">{{ content }}</main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="newsletter">
+          <div>
+            <h2>New writing by email</h2>
+            <p>Get a note when I publish a new post.</p>
+          </div>
+          {% include subscribe.html %}
+        </div>
+        <div class="colophon">
+          <span>© {{ site.time | date: '%Y' }} {{ site.name }}</span>
+          <div>
+            {% for link in site.author.links %}
+              {% if link.url %}<a href="{{ link.url }}"{% if link.label == "Email" %} data-contact{% endif %}>{{ link.label }}</a>{% endif %}
+            {% endfor %}
+            <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+          </div>
+          <a class="up" href="#top" aria-label="Back to top">{% include coast-icon.html name="arrow" %}</a>
+        </div>
+      </div>
+    </footer>
+
+    {% assign email = site.author.links | where: 'label', 'Email' | first %}
+    <dialog id="contact" aria-labelledby="contact-heading">
+      <form method="dialog"><button aria-label="Close">{% include coast-icon.html name="close" %}</button></form>
+      <h2 id="contact-heading">Get in touch<span class="dot">.</span></h2>
+      <div class="address">
+        <a href="{{ email.url }}">{{ email.url | remove: 'mailto:' }}</a>
+        <button class="copy" hidden aria-label="Copy email address" title="Copy email address">{% include coast-icon.html name="copy" %}</button>
+      </div>
+      <span class="copy-status" role="status"></span>
+      <a class="pill" href="{{ email.url }}">Write an email {% include coast-icon.html name="diagonal" %}</a>
+    </dialog>
+    {% include analytics.html %}
+  </body>
+</html>

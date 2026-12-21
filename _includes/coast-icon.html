@@ -1,0 +1,24 @@
+<svg class="icon icon--{{ include.name }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {%- case include.name -%}
+  {%- when 'Email' -%}
+    <rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6 8.5-6"/>
+  {%- when 'GitHub' -%}
+    <path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.11-.75.41-1.26.74-1.55-2.58-.3-5.29-1.3-5.29-5.74 0-1.27.45-2.3 1.19-3.12-.12-.29-.51-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.2 11.2 0 0 1 5.81 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.12 3.07.74.82 1.19 1.85 1.19 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+  {%- when 'LinkedIn' -%}
+    <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2ZM5 9.4v10h3.1v-10ZM6.55 4.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM10 9.4v10h3.1v-5c0-1.3.24-2.46 1.79-2.46 1.57 0 1.57 1.4 1.57 2.55v4.91h3.11v-5.54c0-2.72-.59-4.71-3.68-4.71-1.48 0-2.49.81-2.88 1.58V9.4Z"/>
+  {%- when 'arrow' -%}
+    <path d="M3 12h17M13 5l7 7-7 7"/>
+  {%- when 'diagonal' -%}
+    <path d="M5 19 19 5M6 5h13v13"/>
+  {%- when 'moon' -%}
+    <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/><path d="M17 3v5m-2.5-2.5h5" stroke-width="1.6"/>
+  {%- when 'sun' -%}
+    <circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+  {%- when 'search' -%}
+    <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+  {%- when 'close' -%}
+    <path d="m6 6 12 12M6 18 18 6"/>
+  {%- when 'copy' -%}
+    <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>
+  {%- endcase -%}
+</svg>
