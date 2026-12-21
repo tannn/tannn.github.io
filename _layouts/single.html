@@ -10,7 +10,10 @@ layout: coast
   {% if page.header.image %}
     <img class="article-cover" src="{{ page.header.image | relative_url }}" alt="{{ page.header.image_description | escape }}">
   {% elsif page.header.teaser %}
-    <img class="article-cover" style="view-transition-name: story-{{ page.slug | slugify }}" src="{{ page.header.teaser | relative_url }}" width="896" height="504" alt="">
+    <img class="article-cover" style="view-transition-name: story-{{ page.slug | slugify }}" src="{{ page.header.teaser | relative_url }}" width="1280" height="720" alt="{{ page.header.image_description | escape }}">
+    {% if page.header.photographer %}
+      <p class="photo-credit">Photo by <a href="{{ page.header.source }}">{{ page.header.photographer | escape }}</a> · <a href="https://unsplash.com/license" rel="license">Unsplash License</a></p>
+    {% endif %}
   {% endif %}
   <div class="prose">{{ content }}</div>
   {% if page.collection == 'posts' %}

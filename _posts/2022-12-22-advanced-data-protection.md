@@ -1,7 +1,10 @@
 ---
 title: "Maximizing Privacy and Security with iCloud's Advanced Data Protection"
 header:
-  teaser: /assets/images/coast/cloud.webp
+  teaser: /assets/images/articles/iphone.webp
+  image_description: "An iPhone lock screen lit in orange"
+  photographer: "Uwukuri Emery"
+  source: https://unsplash.com/photos/an-iphone-shows-its-lock-screen-0qYK218Ty1o
 categories: [privacy,security,apple]
 ---
 Last week, Apple [released](https://appleinsider.com/articles/22/12/13/apples-advanced-data-protection-feature-is-here---what-you-need-to-know) Advanced Data Protection, a new way to fully encrypt iCloud data end-to-end (E2EE). This new feature will make your account data so secure that not even Apple can read it. It provides an extra layer of privacy by reducing the data that Apple knows about you and what is accessible through government requests and warrants. [Additional data protected](https://support.apple.com/en-us/HT202303) with the highest level of cloud security in the industry include photos, notes, backups, messages, and more. The only data not end-to-end encrypted are contacts, calendars, and email.

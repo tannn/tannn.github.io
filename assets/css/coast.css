@@ -161,7 +161,7 @@ svg { display: block; flex: none; }
 .flock { position: absolute; width: 17%; left: 16%; top: 24%; }
 .flock path { transform-origin: center; transform-box: fill-box; }
 .intro-content { padding-block: 1.9rem calc(var(--art-height) + .9rem); }
-.place, .byline, .writing-row time {
+.byline, .writing-row time {
   display: flex;
   align-items: center;
   gap: .7em;
@@ -170,11 +170,7 @@ svg { display: block; flex: none; }
   letter-spacing: .04em;
   text-transform: uppercase;
 }
-.place { color: var(--ink); letter-spacing: .085em; gap: .5em; }
-.icon--pin { color: var(--accent); width: 1.12rem; height: 1.12rem; stroke-width: 2; }
-.local-time { display: inline-flex; align-items: center; gap: .75em; }
 .bullet { font-weight: 700; }
-.place .bullet { margin-left: .18em; }
 .intro h1 {
   font-size: min(12.45vw, 5.65rem);
   letter-spacing: -.044em;
@@ -321,6 +317,8 @@ input:focus { outline: 0; }
 .article { max-width: 49rem; }
 .article > h1 { font-size: clamp(2.25rem, 4.7vw, 4.3rem); text-wrap: pretty; }
 .back { margin-bottom: 1.5rem; }
+.photo-credit { margin: -1.25rem 0 2rem; color: var(--muted); font-size: .875rem; }
+.photo-credit a { text-decoration: underline; text-underline-offset: .18em; }
 .article-cover { border-radius: .875rem; margin-block: 2rem; }
 .prose {
   font-size: clamp(1.08rem, 1.7vw, 1.25rem);
@@ -342,9 +340,9 @@ input:focus { outline: 0; }
 .prose .footnotes { font-size: .85em; border-top: 1px solid var(--line); }
 .further { margin-top: 4rem; }
 .further .writing-row { padding-bottom: 0; }
-.about { display: grid; gap: 2.5rem; }
+.about, .projects { max-width: 49rem; }
+.about .prose { margin-inline: 0; }
 .about .prose h2:first-child { margin-top: 0; }
-.portrait { border-radius: 1rem; max-width: 28rem; }
 .projects { padding-bottom: 4rem; }
 
 /* Footer and dialogs */
@@ -381,7 +379,6 @@ dialog form { position: absolute; right: .75rem; top: .75rem; }
 @media (max-width: 360px) {
   .mast { gap: .5rem; }
   .mast nav { font-size: .83rem; }
-  .place { font-size: .7rem; }
   .section-title h2 { font-size: 1.55rem; }
   .section-title .text-link { font-size: .85rem; gap: .3rem; }
   .contacts { gap: .25rem; }
@@ -408,8 +405,6 @@ dialog form { position: absolute; right: .75rem; top: .75rem; }
 }
 @media (min-width: 48rem) {
   .stories { grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 2.15vw, 2.15rem); }
-  .about { grid-template-columns: 1.42fr 1fr; align-items: start; gap: 7vw; }
-  .portrait { margin-top: 1rem; }
   .byline { font-size: clamp(.68rem, 1vw, .8rem); }
 }
 @media (min-width: 52rem) {
@@ -435,7 +430,6 @@ dialog form { position: absolute; right: .75rem; top: .75rem; }
   .coast::before { height: 32%; bottom: var(--art-height); }
   .coast::after { top: auto; bottom: calc(var(--art-height) * .966); height: calc(var(--art-height) * .035); }
   .flock { width: 8.3%; left: 52%; top: 35%; }
-  .place { font-size: clamp(.75rem, 1vw, .875rem); }
   .intro h1 { font-size: min(6.95vw, 6.4rem); margin-block: .19em .245em; }
   .bio { font-size: clamp(1.12rem, 1.53vw, 1.41rem); max-width: min(38vw, 21em); }
   .contacts { margin-top: clamp(1.5rem, 2.15vw, 2.1rem); }

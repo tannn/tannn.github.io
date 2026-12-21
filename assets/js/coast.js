@@ -46,22 +46,6 @@ window.addEventListener('pageshow', () => {
   try { showTheme(localStorage.getItem('coast-theme') === 'night'); } catch {}
 });
 
-const clock = document.querySelector('.local-time');
-if (clock) {
-  const pacific = new Intl.DateTimeFormat('en-US', {
-    hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles'
-  });
-  function tick() {
-    const now = new Date();
-    const time = clock.querySelector('time');
-    time.dateTime = now.toISOString();
-    time.textContent = pacific.format(now);
-    setTimeout(tick, 60000 - now.getTime() % 60000);
-  }
-  tick();
-  clock.hidden = false;
-}
-
 const search = document.querySelector('.search');
 if (search) {
   const input = search.querySelector('input');

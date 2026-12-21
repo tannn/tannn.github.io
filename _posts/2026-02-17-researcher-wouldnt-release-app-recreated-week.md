@@ -1,7 +1,10 @@
 ---
 title: "A researcher wouldn't release his app. I recreated it in less than a week"
 header:
-  teaser: /assets/images/coast/apps.webp
+  teaser: /assets/images/articles/code.webp
+  image_description: "Source code open in a laptop editor"
+  photographer: "AltumCode"
+  source: https://unsplash.com/photos/laptop-computer-showing-codes-zE007SNgcdE
 categories: [AI,coding,building]
 ---
 Last week, I watched a [TED talk](https://www.youtube.com/watch?v=3lPnN8omdPA) about an AI tool that challenges readers to think critically. The researcher never released it. So I built it myself (and then, two other apps) without writing a single line of code. I'm a Java backend developer who's never built an app before.

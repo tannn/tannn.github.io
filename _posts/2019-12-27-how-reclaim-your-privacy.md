@@ -1,7 +1,10 @@
 ---
 title: "How to Reclaim Your Privacy"
 header:
-  teaser: /assets/images/coast/privacy.webp
+  teaser: /assets/images/articles/camera.webp
+  image_description: "A surveillance camera mounted on a concrete wall"
+  photographer: "Alberto Lung"
+  source: https://unsplash.com/photos/a-security-camera-mounted-on-a-wall-pDtgBIGa0cM
 categories: [privacy, surveillance]
 ---
 Your privacy is up for grabs, but should you care? Why does it matter if companies are trading data about your Starbucks habits, your fitness routine or even your favorite weekend destination? It all comes down to control. Our current data environment creates asymmetries of knowledge and power. Who has your data? Who decides what your data is used for? Who decides *who decides* what your data is used for? Unfortunately, there aren’t any laws to protect us. Companies have confusing marketing messages that conflict with their own hard to read privacy policies (aka surveillance policies). If you feel powerless, out of options, or just confused on what you can do to protect what little privacy you have left, here are some steps you can take.

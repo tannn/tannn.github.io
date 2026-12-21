@@ -2,12 +2,9 @@
 layout: coast
 ---
 <article class="wrap inner about">
-  <div>
-    <h1>About me<span class="dot">.</span></h1>
-    <div class="prose">{{ content }}</div>
-    {% include coast-contact.html %}
-  </div>
-  <img class="portrait" src="{{ site.author.avatar | relative_url }}" width="2630" height="2697" alt="{{ site.name }} overlooking the coast">
+  <h1>About me<span class="dot">.</span></h1>
+  <div class="prose">{{ content }}</div>
+  {% include coast-contact.html %}
 </article>
 <section class="wrap projects">
   <h2>Recent projects</h2>
