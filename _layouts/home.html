@@ -9,8 +9,10 @@ layout: coast
     <a class="text-link" href="{{ '/writing/' | relative_url }}">All writing {% include coast-icon.html name="arrow" %}</a>
   </section>
 {% else %}
+  <script type="module" src="{{ '/assets/js/waves.js' | relative_url }}"></script>
   <section class="intro" aria-labelledby="name">
     <div class="coast" aria-hidden="true">
+      <canvas class="waves" width="1200" height="315"></canvas>
       <svg class="flock" viewBox="0 0 160 90" fill="currentColor">
         <path d="M59 18q15-4 23 6 5-11 23-13-16 5-22 18-10-10-24-11"/>
         <path d="M7 48q10-4 18 2 5-8 15-8-9 3-14 12-8-6-19-6"/>
@@ -23,9 +25,6 @@ layout: coast
       {% include coast-contact.html %}
     </div>
     <button class="orb" aria-label="Night mode" aria-pressed="false" hidden></button>
-    <button class="surf" aria-label="Ocean sounds" aria-pressed="false" title="Play ocean sounds" hidden>
-      <span></span><span></span><span></span><span></span><span></span>
-    </button>
   </section>
   <section class="wrap latest" aria-labelledby="latest">
     <div class="section-title">

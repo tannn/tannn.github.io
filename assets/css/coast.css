@@ -158,6 +158,16 @@ svg { display: block; flex: none; }
   height: 3.5%;
   background: linear-gradient(var(--horizon), transparent);
 }
+/* The water spans (420, 463) to (1620, 778) in both 2021 × 778 prints.
+   Anchor it to the same bottom-right corner even when the print is cropped. */
+.waves {
+  position: absolute;
+  right: calc(var(--art-height) * 401 / 778);
+  bottom: 0;
+  height: calc(var(--art-height) * 315 / 778);
+  width: auto;
+  pointer-events: none;
+}
 .flock { position: absolute; width: 17%; left: 16%; top: 24%; }
 .flock path { transform-origin: center; transform-box: fill-box; }
 .intro-content { padding-block: 1.9rem calc(var(--art-height) + .9rem); }
@@ -207,30 +217,6 @@ svg { display: block; flex: none; }
 }
 .orb:hover { box-shadow: 0 0 2.8rem 1rem #fff1a342; }
 .orb:focus-visible { outline-color: var(--ink); }
-.surf {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 2.5px;
-  position: absolute;
-  bottom: 1rem;
-  right: var(--gutter);
-  width: 44px;
-  height: 44px;
-  color: #fff8e4;
-  border: 1px solid #fff6;
-  background: #0d2336a6;
-  backdrop-filter: blur(8px);
-  border-radius: 50%;
-}
-.surf:hover { background: #0d2336; color: #fff; }
-.surf:focus-visible { outline-color: white; }
-.surf span { height: 6px; width: 2px; background: currentColor; border-radius: 4px; }
-.surf span:nth-child(2) { height: 13px; animation-delay: -.3s; }
-.surf span:nth-child(3) { height: 19px; animation-delay: -.6s; }
-.surf span:nth-child(4) { height: 11px; animation-delay: -.9s; }
-.surf[aria-pressed="true"] span { animation-name: wave; animation-duration: .8s; animation-iteration-count: infinite; }
-@keyframes wave { 50% { transform: scaleY(.35); } }
 @keyframes glide {
   from { transform: translate(-13px, 4px) rotate(-6deg); }
   to { transform: translate(13px, -5px) rotate(4deg); }
@@ -434,7 +420,6 @@ dialog form { position: absolute; right: .75rem; top: .75rem; }
   .bio { font-size: clamp(1.12rem, 1.53vw, 1.41rem); max-width: min(38vw, 21em); }
   .contacts { margin-top: clamp(1.5rem, 2.15vw, 2.1rem); }
   .contacts .pill { padding: 1rem 1.55rem; font-size: 1rem; margin-right: .75rem; }
-  .surf { right: 2.75vw; bottom: 2.1vw; }
   .text-link { font-size: 1.05rem; }
   .latest { padding-bottom: 6rem; }
 }
