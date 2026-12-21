@@ -1,3 +1,7 @@
+---
+layout: null
+sitemap: false
+---
 @font-face {
   font-family: Fraunces;
   src: url(../fonts/fraunces.woff2) format('woff2');
@@ -18,6 +22,7 @@
 }
 
 :root {
+  color-scheme: light;
   --ink: #132d37;
   --body: #253b40;
   --muted: #536265;
@@ -34,7 +39,7 @@
   --gutter: 6%;
   --measure: 76rem;
 }
-:root[data-theme="night"] {
+{% capture night_palette %}
   color-scheme: dark;
   --ink: #fff2d6;
   --body: #e0e6e2;
@@ -47,6 +52,10 @@
   --line: #35505c;
   --footer: #061a28;
   --panorama: url(../images/coast/night.webp);
+{% endcapture %}
+:root[data-theme="night"] { {{ night_palette }} }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { {{ night_palette }} }
 }
 
 * { box-sizing: border-box; }

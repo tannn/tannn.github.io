@@ -1,6 +1,12 @@
 const root = document.documentElement;
 const switches = document.querySelectorAll('.theme, .orb');
 const scenery = new URL('../images/coast/', document.currentScript.src);
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+let themeOverride = root.dataset.theme;
+
+function syncTheme() {
+  showTheme(themeOverride ? themeOverride === 'night' : systemDark.matches);
+}
 
 function showTheme(night) {
   root.dataset.theme = night ? 'night' : 'day';
@@ -15,7 +21,12 @@ async function changeTheme() {
   const night = root.dataset.theme !== 'night';
   const apply = () => {
     showTheme(night);
-    try { localStorage.setItem('coast-theme', root.dataset.theme); } catch {}
+    // Switching back to the current system theme restores automatic changes.
+    themeOverride = night === systemDark.matches ? null : root.dataset.theme;
+    try {
+      if (themeOverride) localStorage.setItem('coast-theme', themeOverride);
+      else localStorage.removeItem('coast-theme');
+    } catch {}
   };
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return apply();
@@ -37,13 +48,22 @@ async function changeTheme() {
   }
 }
 
-showTheme(root.dataset.theme === 'night');
+syncTheme();
+systemDark.addEventListener('change', syncTheme);
 for (const button of switches) {
   button.hidden = false;
   button.addEventListener('click', changeTheme);
 }
-window.addEventListener('pageshow', () => {
-  try { showTheme(localStorage.getItem('coast-theme') === 'night'); } catch {}
+function restoreTheme() {
+  try {
+    const theme = localStorage.getItem('coast-theme');
+    themeOverride = theme === 'day' || theme === 'night' ? theme : null;
+  } catch {}
+  syncTheme();
+}
+window.addEventListener('pageshow', restoreTheme);
+window.addEventListener('storage', event => {
+  if (event.key === 'coast-theme' || event.key === null) restoreTheme();
 });
 
 const search = document.querySelector('.search');
