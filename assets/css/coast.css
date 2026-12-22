@@ -23,6 +23,7 @@ sitemap: false
 
 {% capture day_palette %}
   color-scheme: light;
+  color-scheme: only light;
   --ink: #132d37;
   --body: #253b40;
   --muted: #536265;
@@ -52,6 +53,7 @@ sitemap: false
 :root[data-theme="day"] { {{ day_palette }} }
 {% capture night_palette %}
   color-scheme: dark;
+  color-scheme: only dark;
   --ink: #fff2d6;
   --body: #e0e6e2;
   --muted: #aec2ca;
