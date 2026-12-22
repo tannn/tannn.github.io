@@ -16,8 +16,8 @@
         if (theme === 'day' || theme === 'night') document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
-    <link rel="stylesheet" href="{{ '/assets/css/coast.css' | relative_url }}">
-    <script src="{{ '/assets/js/coast.js' | relative_url }}" defer></script>
+    <link rel="stylesheet" href="{{ '/assets/css/coast.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <script src="{{ '/assets/js/coast.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   </head>
   <body id="top"{% if page.url == '/' %} class="front"{% endif %}>
     <a href="#main" class="skip">Skip to content</a>

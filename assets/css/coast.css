@@ -21,7 +21,7 @@ sitemap: false
   font-display: swap;
 }
 
-:root {
+{% capture day_palette %}
   color-scheme: light;
   --ink: #132d37;
   --body: #253b40;
@@ -41,11 +41,15 @@ sitemap: false
   --surface-shadow: rgba(19, 45, 55, 0.12);
   --hero-veil: rgba(253, 248, 236, 0.62);
   --orb-glow: rgba(255, 218, 128, 0.44);
+{% endcapture %}
+:root {
+  {{ day_palette }}
   --serif: Fraunces, Georgia, serif;
   --mono: 'IBM Plex Mono', monospace;
   --gutter: 6%;
   --measure: 76rem;
 }
+:root[data-theme="day"] { {{ day_palette }} }
 {% capture night_palette %}
   color-scheme: dark;
   --ink: #fff2d6;

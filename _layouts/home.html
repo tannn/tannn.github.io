@@ -10,7 +10,7 @@ layout: coast
   </section>
 {% else %}
   <canvas class="ocean" aria-hidden="true"></canvas>
-  <script type="module" src="{{ '/assets/js/waves.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/waves.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <section class="intro" aria-labelledby="name">
     <div class="wrap intro-content">
       <h1 id="name">{{ site.name }}<span class="dot">.</span></h1>
