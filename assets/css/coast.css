@@ -33,7 +33,14 @@ sitemap: false
   --link: #a63c19;
   --line: #d9d6ca;
   --footer: #f3eddf;
-  --panorama: url(../images/coast/day.webp);
+  --surface: rgba(253, 249, 240, 0.72);
+  --surface-strong: rgba(253, 249, 240, 0.86);
+  --footer-top: rgba(253, 249, 240, 0.52);
+  --footer-bottom: rgba(243, 237, 223, 0.74);
+  --surface-border: rgba(255, 255, 255, 0.72);
+  --surface-shadow: rgba(19, 45, 55, 0.12);
+  --hero-veil: rgba(253, 248, 236, 0.62);
+  --orb-glow: rgba(255, 218, 128, 0.44);
   --serif: Fraunces, Georgia, serif;
   --mono: 'IBM Plex Mono', monospace;
   --gutter: 6%;
@@ -51,7 +58,14 @@ sitemap: false
   --link: #ffb373;
   --line: #35505c;
   --footer: #061a28;
-  --panorama: url(../images/coast/night.webp);
+  --surface: rgba(8, 28, 42, 0.56);
+  --surface-strong: rgba(6, 22, 35, 0.76);
+  --footer-top: rgba(7, 25, 39, 0.44);
+  --footer-bottom: rgba(5, 19, 31, 0.68);
+  --surface-border: rgba(255, 232, 185, 0.15);
+  --surface-shadow: rgba(2, 10, 18, 0.42);
+  --hero-veil: rgba(5, 19, 31, 0.46);
+  --orb-glow: rgba(255, 224, 148, 0.36);
 {% endcapture %}
 :root[data-theme="night"] { {{ night_palette }} }
 @media (prefers-color-scheme: dark) {
@@ -116,10 +130,32 @@ svg { display: block; flex: none; }
 .back svg { rotate: 180deg; }
 .back:hover svg { transform: translateX(4px); }
 
-/* Navigation */
-.front { background: linear-gradient(var(--sky), var(--sky)) top/100% 10rem no-repeat var(--paper); }
+/* Navigation & Full-site Ocean Canvas */
+.front {
+  background: linear-gradient(180deg, var(--sky) 0%, var(--horizon) 36%, var(--paper) 100%);
+  min-height: 100svh;
+}
+.ocean {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+.front .mast,
+.front .latest,
+.front .site-footer {
+  position: relative;
+  z-index: 3;
+}
+.front .intro-content {
+  position: relative;
+  z-index: 2;
+}
 .mast, .mast nav, .mast nav a { display: flex; align-items: center; }
-.mast { position: relative; z-index: 1; height: 4.8rem; gap: clamp(.55rem, 4vw, 2.5rem); }
+.mast { position: relative; z-index: 2; height: 4.8rem; gap: clamp(.55rem, 4vw, 2.5rem); }
 .mark { font-size: 1.85rem; font-weight: 720; letter-spacing: -.1em; margin-right: auto; }
 .mark span { margin-left: .045em; }
 .mast nav { gap: clamp(.825rem, 4vw, 2.65rem); font-weight: 550; font-size: .9rem; }
@@ -141,45 +177,13 @@ svg { display: block; flex: none; }
 .theme:hover .icon { transform: rotate(-16deg); }
 :root:not([data-theme="night"]) .icon--sun, [data-theme="night"] .icon--moon { display: none; }
 
-/* The print sits below the text on narrow screens. Its left margin becomes
-   the writing area once the two can fit side by side. */
-.intro { --art-height: 65vw; position: relative; isolation: isolate; background: var(--sky); }
-.coast {
-  position: absolute;
-  inset: auto 0 0;
-  height: var(--art-height);
-  background: var(--panorama) no-repeat right bottom / auto 100%;
-  z-index: -1;
-}
-/* Continue the sky above the print without fading out the tree canopy. */
-.coast::before, .coast::after {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset-inline: 0;
-  height: 35%;
-  bottom: 100%;
-  background: linear-gradient(transparent, var(--horizon));
-}
-.coast::after {
-  bottom: auto;
-  top: -1px;
-  height: 3.5%;
-  background: linear-gradient(var(--horizon), transparent);
-}
-/* The water spans (420, 463) to (1620, 778) in both 2021 × 778 prints.
-   Anchor it to the same bottom-right corner even when the print is cropped. */
-.waves {
-  position: absolute;
-  right: calc(var(--art-height) * 401 / 778);
-  bottom: 0;
-  height: calc(var(--art-height) * 315 / 778);
-  width: auto;
-  pointer-events: none;
-}
-.flock { position: absolute; width: 17%; left: 16%; top: 24%; }
-.flock path { transform-origin: center; transform-box: fill-box; }
-.intro-content { padding-block: 1.9rem calc(var(--art-height) + .9rem); }
+/* Full-site coastal hero over the living ocean canvas */
+.intro { position: relative; min-height: clamp(32rem, 80svh, 42rem); }
+.intro-content { padding-block: 1.9rem clamp(14rem, 34svh, 21rem); pointer-events: none; }
+.intro-content > * { width: fit-content; max-width: 100%; pointer-events: auto; }
+.front .intro-content h1,
+.front .intro-content .bio,
+.front .section-title { text-shadow: 0 1px 22px var(--hero-veil); }
 .byline, .writing-row time {
   display: flex;
   align-items: center;
@@ -213,27 +217,20 @@ svg { display: block; flex: none; }
 .social:hover { transform: translateY(-3px); }
 .icon--GitHub { width: 25px; height: 25px; }
 .icon--LinkedIn { width: 26px; height: 26px; }
-/* Keep the day/night shortcut aligned with the printed sun at every crop. */
+/* Keep the day/night shortcut aligned with the live sun/moon orb. */
 .orb {
-  position: absolute;
-  right: calc(var(--art-height) * .663);
-  bottom: calc(var(--art-height) * .595);
-  transform: translate(50%, 50%);
-  width: calc(var(--art-height) * .292);
-  aspect-ratio: 1;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 0;
+  height: 0;
   border-radius: 50%;
   transition: box-shadow .4s;
 }
-.orb:hover { box-shadow: 0 0 2.8rem 1rem #fff1a342; }
+.orb:hover { box-shadow: 0 0 2.8rem 1rem var(--orb-glow); }
 .orb:focus-visible { outline-color: var(--ink); }
-@keyframes glide {
-  from { transform: translate(-13px, 4px) rotate(-6deg); }
-  to { transform: translate(13px, -5px) rotate(4deg); }
-}
 @media (prefers-reduced-motion: no-preference) {
-  .flock path { animation: glide 9s ease-in-out alternate infinite; }
-  .flock path:nth-child(2) { animation-delay: -4s; }
-  .flock path:nth-child(3) { animation-delay: -7s; }
   @media (scripting: enabled) {
     @view-transition { navigation: auto; }
   }
@@ -266,6 +263,25 @@ svg { display: block; flex: none; }
 .section-title { margin-bottom: clamp(1.25rem, 2.15vw, 2rem); }
 .stories { display: grid; gap: 2.75rem; }
 .story { display: block; }
+.front .story {
+  height: 100%;
+  padding: .85rem .85rem 1.35rem;
+  border-radius: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 12px 34px -10px var(--surface-shadow);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  transition: transform .35s cubic-bezier(.22,.61,.36,1), background-color .25s, border-color .25s, box-shadow .35s, color .2s;
+}
+.front .story:hover {
+  transform: translateY(-4px);
+  background: var(--surface-strong);
+  box-shadow: 0 18px 42px -12px var(--surface-shadow);
+}
+.front .story .cover { border-radius: .75rem; }
+.front .story .byline,
+.front .story h3 { padding-inline: .3rem; }
 .cover { border-radius: .875rem; overflow: hidden; background: var(--footer); }
 .cover img { aspect-ratio: 16/9; object-fit: cover; transition: transform .55s cubic-bezier(.22,.61,.36,1); }
 .story:hover img { transform: scale(1.045); }
@@ -342,6 +358,13 @@ input:focus { outline: 0; }
 
 /* Footer and dialogs */
 .site-footer { background: var(--footer); }
+.front .site-footer {
+  background: linear-gradient(180deg, var(--footer-top) 0%, var(--footer-bottom) 100%);
+  border-top: 1px solid var(--surface-border);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+}
+.front .subscribe { border: 1px solid var(--line); }
 .newsletter, .colophon, .colophon div { display: flex; gap: 1.5rem; }
 .newsletter { padding-block: 3rem; flex-direction: column; }
 .newsletter h2 { font-size: clamp(1.85rem, 3vw, 2.25rem); margin-bottom: .35em; }
@@ -385,9 +408,8 @@ dialog form { position: absolute; right: .75rem; top: .75rem; }
   .mark { font-size: 2.25rem; }
   .theme { margin-right: 0; position: relative; }
   .theme::before { content: ''; position: absolute; left: -1rem; width: 1px; height: 1.35rem; background: var(--line); }
-  .intro-content { padding-bottom: 45vw; }
-  .intro { --art-height: 48vw; }
-  .flock { width: 11%; left: 39%; }
+  .intro { min-height: clamp(30rem, 70svh, 42rem); }
+  .intro-content { padding-block: 2.4rem clamp(11rem, 26svh, 17rem); }
   .archive-title, .newsletter { flex-direction: row; justify-content: space-between; align-items: center; }
   .writing-row { grid-template-columns: 8rem 1fr auto; padding-block: 1.8rem; }
   .writing-row svg { grid-area: auto; }
@@ -405,26 +427,11 @@ dialog form { position: absolute; right: .75rem; top: .75rem; }
 @media (min-width: 52rem) {
   .mast { height: clamp(5.75rem, 7.3vw, 7.5rem); }
   .intro {
-    --art-width: clamp(56rem, 95vw, 120rem);
-    --art-height: calc(var(--art-width) * 778 / 2021);
     display: grid;
-    align-items: center;
-    min-height: clamp(25.5rem, 36.5vw, 46rem);
+    align-items: start;
+    min-height: clamp(29rem, 64svh, 45rem);
   }
-  .intro-content { padding-block: 2.5vw 7.2vw; }
-  .coast {
-    left: auto;
-    width: var(--art-width);
-    height: calc(var(--art-height) * 1.32);
-    background-size: 100% var(--art-height);
-    mask-image: linear-gradient(90deg, transparent, #000 16%),
-                linear-gradient(100deg, transparent 14%, #0001 35%, #000 59%),
-                linear-gradient(transparent 74%, #000 100%);
-    mask-composite: intersect, add;
-  }
-  .coast::before { height: 32%; bottom: var(--art-height); }
-  .coast::after { top: auto; bottom: calc(var(--art-height) * .966); height: calc(var(--art-height) * .035); }
-  .flock { width: 8.3%; left: 52%; top: 35%; }
+  .intro-content { padding-block: clamp(2.2rem, 6vh, 4.8rem) clamp(8rem, 17vh, 13.5rem); }
   .intro h1 { font-size: min(6.95vw, 6.4rem); margin-block: .19em .245em; }
   .bio { font-size: clamp(1.12rem, 1.53vw, 1.41rem); max-width: min(38vw, 21em); }
   .contacts { margin-top: clamp(1.5rem, 2.15vw, 2.1rem); }
@@ -433,19 +440,15 @@ dialog form { position: absolute; right: .75rem; top: .75rem; }
   .latest { padding-bottom: 6rem; }
 }
 @media (min-width: 52rem) and (max-width: 70rem) {
-  .flock { left: 54.5%; top: 27.5%; width: 7%; }
   .bio { max-width: 43vw; }
-  .coast { mask-image: linear-gradient(100deg, transparent 22%, #0001 40%, #000 62%),
-                       linear-gradient(transparent 80%, #000 100%); }
 }
 @media (min-width: 75rem) and (max-height: 50rem) {
-  .intro { --art-width: min(89vw, 120rem); min-height: min(34vw, 46rem); }
-  .intro-content { padding-block: 2vw 6.5vw; }
+  .intro { min-height: min(62svh, 40rem); }
+  .intro-content { padding-block: clamp(1.5rem, 4.5vh, 3.2rem) clamp(6rem, 14vh, 10rem); }
   .latest { padding-top: 2.6rem; }
 }
 @media (min-width: 105rem) {
-  .intro-content { padding-block: 3.2rem 7rem; }
-  .coast { mask-image: linear-gradient(90deg,transparent 20%, #0002 40%, #000 63%); }
+  .intro-content { padding-block: 4rem 11rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
