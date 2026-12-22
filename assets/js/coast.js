@@ -1,6 +1,5 @@
 const root = document.documentElement;
 const switches = document.querySelectorAll('.theme, .orb');
-const scenery = new URL('../images/coast/', document.currentScript.src);
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 let themeOverride = root.dataset.theme;
 
@@ -16,11 +15,13 @@ function showTheme(night) {
   }
 }
 
-async function changeTheme() {
+async function changeTheme(event) {
   if (root.classList.contains('switching')) return;
+  if (this.classList.contains('orb') && event?.detail > 0) this.blur();
   const night = root.dataset.theme !== 'night';
   const apply = () => {
     showTheme(night);
+    window.__coastWaveSyncTheme?.(true);
     // Switching back to the current system theme restores automatic changes.
     themeOverride = night === systemDark.matches ? null : root.dataset.theme;
     try {
@@ -34,13 +35,9 @@ async function changeTheme() {
   root.classList.add('switching');
   try {
     const orb = document.querySelector('.orb');
-    if (orb) {
-      // Decode the print before the browser takes the second snapshot.
-      const image = new Image();
-      image.src = new URL(night ? 'night.webp' : 'day.webp', scenery);
-      await image.decode().catch(() => {});
-    }
-    const { x, y, width, height } = (orb || this).getBoundingClientRect();
+    const orbRect = orb?.getBoundingClientRect();
+    const orbVisible = orbRect && orbRect.width > 0 && orbRect.bottom > 0 && orbRect.top < window.innerHeight;
+    const { x, y, width, height } = orbVisible ? orbRect : this.getBoundingClientRect();
     root.style.setProperty('--origin', (x + width / 2) + 'px ' + (y + height / 2) + 'px');
     await document.startViewTransition(apply).finished;
   } finally {

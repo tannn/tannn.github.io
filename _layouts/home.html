@@ -9,16 +9,9 @@ layout: coast
     <a class="text-link" href="{{ '/writing/' | relative_url }}">All writing {% include coast-icon.html name="arrow" %}</a>
   </section>
 {% else %}
+  <canvas class="ocean" aria-hidden="true"></canvas>
   <script type="module" src="{{ '/assets/js/waves.js' | relative_url }}"></script>
   <section class="intro" aria-labelledby="name">
-    <div class="coast" aria-hidden="true">
-      <canvas class="waves" width="1200" height="315"></canvas>
-      <svg class="flock" viewBox="0 0 160 90" fill="currentColor">
-        <path d="M59 18q15-4 23 6 5-11 23-13-16 5-22 18-10-10-24-11"/>
-        <path d="M7 48q10-4 18 2 5-8 15-8-9 3-14 12-8-6-19-6"/>
-        <path d="M100 60q10-2 17 4 7-8 17-6-11 1-17 10-7-7-17-8"/>
-      </svg>
-    </div>
     <div class="wrap intro-content">
       <h1 id="name">{{ site.name }}<span class="dot">.</span></h1>
       <p class="bio">I’m a software engineer at PlayStation. I write about building software, privacy, and the human side of tech.</p>
