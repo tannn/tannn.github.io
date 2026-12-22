@@ -9,10 +9,14 @@ function syncTheme() {
 
 function showTheme(night) {
   root.dataset.theme = night ? 'night' : 'day';
+  root.style.colorScheme = night ? 'dark' : 'light';
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', night ? 'dark' : 'light');
   for (const button of switches) {
     button.setAttribute('aria-pressed', String(night));
     button.title = night ? 'Switch to day' : 'Switch to night';
   }
+  // Flush custom-property invalidation synchronously (prevents stale text colors in view transitions).
+  if (document.body) void getComputedStyle(document.body).color;
 }
 
 async function changeTheme(event) {
