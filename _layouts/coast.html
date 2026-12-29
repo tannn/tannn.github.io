@@ -26,6 +26,7 @@
       <nav aria-label="Main">
         {% assign section = page.url %}
         {% if page.collection == 'posts' or page.taxonomy or paginator.page > 1 %}{% assign section = '/writing/' %}{% endif %}
+        {% if page.layout == 'project' %}{% assign section = '/about/' %}{% endif %}
         {% for item in site.data.navigation.main %}
           <a href="{{ item.url | relative_url }}"{% if section == item.url %} aria-current="{% if section == page.url %}page{% else %}true{% endif %}"{% endif %}>{{ item.title }}</a>
         {% endfor %}

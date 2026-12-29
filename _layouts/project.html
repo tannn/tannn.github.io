@@ -1,0 +1,37 @@
+---
+layout: coast
+---
+<article class="wrap inner article project">
+  <a class="text-link back" href="{{ '/about/' | relative_url }}">{% include coast-icon.html name="arrow" %} About</a>
+  <h1>{{ page.title | smartify | escape }}</h1>
+  {% if page.meta %}
+    <div class="byline project-meta">
+      {% for item in page.meta %}
+        {% unless forloop.first %}<span class="bullet" aria-hidden="true">·</span>{% endunless %}
+        <span>{{ item | escape }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% if page.summary %}
+    <p class="project-lead">{{ page.summary | smartify | escape }}</p>
+  {% endif %}
+  {% if page.video %}
+    <figure class="project-video">
+      <video controls playsinline preload="metadata"{% if page.video_poster %} poster="{{ page.video_poster | relative_url }}"{% endif %}>
+        <source src="{{ page.video | relative_url }}" type="video/mp4">
+        <p>Your browser doesn’t support HTML5 video. <a href="{{ page.video | relative_url }}">Download the video</a>.</p>
+      </video>
+      {% if page.video_caption %}
+        <figcaption class="video-caption">{{ page.video_caption | smartify | escape }}</figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
+  <div class="prose">{{ content }}</div>
+  {% if page.links %}
+    <div class="project-links">
+      {% for link in page.links %}
+        <a class="pill" href="{{ link.url }}">{{ link.label | escape }} {% include coast-icon.html name="diagonal" %}</a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</article>
