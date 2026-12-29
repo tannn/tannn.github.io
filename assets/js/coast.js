@@ -8,9 +8,10 @@ function syncTheme() {
 }
 
 function showTheme(night) {
+  const scheme = night ? 'only dark' : 'only light';
   root.dataset.theme = night ? 'night' : 'day';
-  root.style.colorScheme = night ? 'dark' : 'light';
-  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', night ? 'dark' : 'light');
+  root.style.colorScheme = scheme;
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', scheme);
   for (const button of switches) {
     button.setAttribute('aria-pressed', String(night));
     button.title = night ? 'Switch to day' : 'Switch to night';
