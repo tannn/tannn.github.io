@@ -353,6 +353,13 @@ input:focus { outline: 0; }
 .prose ol, .prose ul { padding-left: 1.25em; margin-bottom: 1.3em; }
 .prose li { margin-bottom: .45em; }
 .prose li h2 { font-size: 1.3em; }
+.prose code {
+  font-family: var(--mono);
+  font-size: .84em;
+  padding: .12em .35em;
+  border-radius: .3rem;
+  background: var(--footer);
+}
 .prose .footnotes { font-size: .85em; border-top: 1px solid var(--line); }
 .project-meta { margin: 1.1rem 0 0; flex-wrap: wrap; }
 .project-lead {

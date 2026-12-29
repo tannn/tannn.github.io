@@ -31,8 +31,13 @@ The game is designed to play in landscape on an iPhone, iPad, or Android browser
 
 It can be added to the Home Screen as a standalone web app, caches itself via a service worker for offline play, and exports versioned text save codes and QR codes so progress can be transferred between browsers or devices without a backend.
 
-## Under the hood
+## Architecture
 
-Built in TypeScript on HTML5 Canvas with Vite—no game engine framework—running a deterministic `1/120`s fixed-timestep simulation alongside original pixel art and procedural Web Audio chiptune themes and sound effects.
+The entire game ships with **zero runtime dependencies**—just TypeScript, HTML5 Canvas, and the Web Audio API bundled with Vite into a relative-path static site.
 
-To keep movement physics, mobile viewports, and boss fights reliable as the game grew, the repository pairs unit tests with automated Playwright browser suites that replay full levels, boss encounters, and multitouch inputs in Chrome while checking frame timings and visual captures.
+- **Deterministic simulation & rendering** — Physics, coyote time, 120 ms jump buffering, wall-jump grace windows, and moving platforms run on a fixed `1/120`s timestep (`motion.ts`, `mechanisms.ts`) decoupled from rendering. Moving platforms update before collision checks and draw from the exact same coordinates used for hitboxes, keeping jump arcs and landings identical across 60 Hz and 120 Hz screens.
+- **Build-time sprite atlas pipeline** — Source artwork stays outside the shipped bundle. A build script (`scripts/assets.mjs`) renders and packs sprites into lossless/near-lossless WebP atlases (`src/atlas.ts`) at their exact drawing resolution, paired with procedural canvas animation for flags, particles, water, and bosses.
+- **Procedural Web Audio engine** — Each world’s theme, boss track, and sound effects are synthesized live via the Web Audio API from compact note/harmony patterns (`music.ts`, `audio.ts`) rather than shipping large audio files, with independent music and SFX toggles.
+- **Local-first saves & zero-dependency QR transfers** — A versioned `Journal` (`save.ts`) is the single writer to `localStorage` (with an in-memory fallback if storage is blocked) and handles forward migrations across save schema updates. To move progress between devices without a backend or accounts, `transfer.ts` packs unlocks, paws, trophies, and hints into compact bitsets encoded in base32 with a CRC-16 typo checksum, rendered as a scannable QR code by a custom ISO/IEC 18004 QR encoder with Reed–Solomon error correction (`qr.ts`).
+- **Offline service worker & deployment** — After Vite builds the bundle, `scripts/offline.mjs` hashes every asset with SHA-256 and generates a versioned service worker (`sw.js`) for airplane-mode play. Tag-driven GitHub Actions workflows build immutable public artifacts (stripping dev hooks and the `/admin/` test menu), deploy them to Cloudflare Workers, verify the live site, and roll back automatically if checks fail.
+- **Automated playtesting** — Logic changes are covered by Node unit tests, while Playwright browser suites drive real keyboard and simulated multitouch inputs through recorded campaign routes, boss fights, save transfers, and mobile viewports in Chrome—asserting both gameplay outcomes and frame times.
